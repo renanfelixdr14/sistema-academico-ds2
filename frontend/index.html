@@ -81,15 +81,33 @@
                 </div>
             </div>
             <div class="acoes-formulario">
-                <button 
+                <!--
+                    O texto deste botão será alterado
+                    pelo JavaScript:
+                    - Cadastrar aluno;
+                    - Atualizar aluno;
+                    - Salvando...;
+                    - Atualizando...
+                -->
+                <button
                     id="botao-salvar"
                     type="submit">
                     Cadastrar aluno
                 </button>
-                <button type="button"
-                        id="btn-limpar-dados"
-                        class="botao-secundario">
-                        Limpar dados
+
+                <!--
+                    Cancela uma edição e devolve o formulário
+                    para o modo de cadastro.
+
+                    O atributo hidden mantém o botão escondido
+                    enquanto nenhum aluno estiver em edição.
+                -->
+                <button
+                    id="botao-cancelar"
+                    class="botao-secundario"
+                    type="button"
+                    hidden>
+                    Cancelar edição
                 </button>
             </div>
         </form>
@@ -121,6 +139,7 @@
                             <th>Curso</th>
                             <th>Turma</th>
                             <th>Situação</th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody id="corpo-tabela-alunos">
