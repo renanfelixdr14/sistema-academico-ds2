@@ -105,6 +105,19 @@ app.use((erro, req, res, next) => {
         });
     }
 
+    /*
+     * Proteção adicional para uma tentativa
+     * de inserir um valor duplicado em um
+     * campo UNIQUE do MySQL.
+     */
+    if (erro.code === "ER_DUP_ENTRY") {
+        return res.status(409).json({
+            sucesso: false,
+            mensagem:
+                "Já existe um aluno com esse RA."
+        });
+    }
+
     // Registra os detalhes no terminal.
     console.error("Erro interno do servidor:", erro);
     // envia uma mensagem genérica ao cliente.
